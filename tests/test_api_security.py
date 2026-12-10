@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import sys
 import threading
 import unittest
+from unittest.mock import patch
 
-from traceweaver.__main__ import run_benchmarks
+from traceweaver.__main__ import main
 from traceweaver.api.server import TraceWeaverApp
 
 
@@ -30,7 +32,10 @@ class TestTraceWeaverSecurityAndConcurrency(unittest.TestCase):
             json.dumps({"username": "lead-demo", "password": "wrong"}).encode(),
         )
         self.assertEqual(st_401, 401)
-        run_benchmarks()
+        with patch.object(sys, "argv", ["tw", "--cli"]):
+            main()
+        with patch.object(sys, "argv", ["tw", "--benchmark"]):
+            main()
 
     def test_rbac_fsm_and_25_thread_concurrency(self) -> None:
         app = TraceWeaverApp()
