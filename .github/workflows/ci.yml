@@ -1,0 +1,26 @@
+name: TraceWeaver CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install linters & test runner
+        run: pip install ruff mypy bandit pytest pytest-cov
+      - name: Lint (ruff)
+        run: ruff check src tests
+      - name: Static Type Check (mypy --strict)
+        run: mypy --strict src
+      - name: Security Scan (bandit)
+        run: bandit -r src -q
+      - name: Unit & Concurrency Tests (>90% coverage)
+        run: PYTHONPATH=src pytest --cov=src/traceweaver --cov-fail-under=90 -v
