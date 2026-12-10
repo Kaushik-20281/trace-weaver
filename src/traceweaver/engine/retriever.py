@@ -80,7 +80,7 @@ class HybridRetriever:
             overlap = len(q_set & d_set) / max(1, len(q_set))
             if overlap == 0.0:
                 continue
-            rrf = doc.trust_weight * (
+            rrf = doc.trust_weight * (0.2 + overlap) * (
                 1.0 / (60 + bm25_ranks[idx]) + 1.0 / (60 + cos_ranks[idx])
             )
             fused.append((idx, rrf, overlap))

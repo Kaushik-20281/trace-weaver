@@ -56,8 +56,10 @@ class EvidenceGraphReasoner:
             c.claim_id: round(min(1.0, ranks[c.claim_id] / max_claim_rank), 4)
             for c in claims
         }
-        nodes_out: list[dict[str, object]] = [
-            {"id": c.claim_id, "kind": "claim", "label": c.text[:48]} for c in claims
-        ] + [{"id": d.doc_id, "kind": "evidence", "label": d.title[:48]} for d in docs]
+        nodes_out: list[dict[str, object]] = []
+        for c in claims:
+            nodes_out.append({"id": c.claim_id, "kind": "claim", "label": c.text[:48]})
+        for d in docs:
+            nodes_out.append({"id": d.doc_id, "kind": "evidence", "label": d.title[:48]})
 
         return authorities, nodes_out, edges_out
