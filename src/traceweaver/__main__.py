@@ -53,7 +53,7 @@ def main() -> None:
 
     if args.cli:
         sc = SCENARIOS.get(args.scenario, SCENARIOS["clinical_trial"])
-        evidence: list[EvidenceDoc] = list(sc["evidence"])  # type: ignore[arg-type]
+        evidence: list[EvidenceDoc] = list(sc["evidence"])  # type: ignore[call-overload]
         report = run_audit_pipeline(str(sc["generated_text"]), evidence, scenario_id=args.scenario)
         print(
             f"Report {report.report_id} | Trust Score: {report.trust_score}% | "

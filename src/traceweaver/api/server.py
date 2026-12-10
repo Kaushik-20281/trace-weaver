@@ -51,7 +51,7 @@ class TraceWeaverApp:
         if method == "GET" and path == "/api/analyze":
             sc_id = qs.get("scenario", ["clinical_trial"])[0]
             sc = SCENARIOS.get(sc_id, SCENARIOS["clinical_trial"])
-            evidence: list[EvidenceDoc] = list(sc["evidence"])  # type: ignore[arg-type]
+            evidence: list[EvidenceDoc] = list(sc["evidence"])  # type: ignore[call-overload]
             report = run_audit_pipeline(str(sc["generated_text"]), evidence, scenario_id=sc_id)
             state = self.store.register(report)
             payload: dict[str, Any] = asdict(report)

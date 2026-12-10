@@ -1,23 +1,23 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     SUPPORTED = "SUPPORTED"
     CONTRADICTED = "CONTRADICTED"
     UNSUPPORTED = "UNSUPPORTED"
 
 
-class AuditState(str, Enum):
+class AuditState(StrEnum):
     FLAGGED = "FLAGGED"
     UNDER_REVIEW = "UNDER_REVIEW"
     APPROVED = "APPROVED"
     REJECTED = "REJECTED"
 
 
-class Role(str, Enum):
+class Role(StrEnum):
     VIEWER = "viewer"
     AUDITOR = "auditor"
     LEAD_REVIEWER = "lead_reviewer"
